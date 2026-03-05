@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <h1>Métodos Numéricos</h1>
+            <nav>
+                <button class="tab-btn activo" id="btn-punto-fijo" onclick="cambiarMetodo('punto-fijo')">Punto Fijo</button>
+                <button class="tab-btn" id="btn-biseccion" onclick="cambiarMetodo('biseccion')">Bisección</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Sección para el Método del Punto Fijo -->
+            <section id="seccion-punto-fijo" class="seccion-metodo">
+                <h2>Método de Punto Fijo</h2>
+                <form id="formulario-punto-fijo">
+                    <div class="grupo-input">
+                        <label for="ecuacion">Ecuación g(x):</label>
+                        <input type="text" id="ecuacion" placeholder="Ej: sqrt(x + 2)" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="valor-inicial">Valor Inicial (X0):</label>
+                        <input type="number" id="valor-inicial" step="any" placeholder="Ej: 1.5" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="tolerancia-error">Tolerancia de Error:</label>
+                        <input type="number" id="tolerancia-error" step="any" placeholder="Ej: 0.001" required>
+                    </div>
+                    <button type="submit" class="btn-calcular">Calcular</button>
+                </form>
+
+                <div id="resultados-punto-fijo" class="resultados oculto">
+                    <h3>Resultados:</h3>
+                    <p><strong>Número de iteración:</strong> <span id="res-iteracion">-</span></p>
+                    <p><strong>Valor de Xi:</strong> <span id="res-xi">-</span></p>
+                    <p><strong>Valor del error:</strong> <span id="res-error">-</span></p>
+                    <div id="mensaje-error" style="color: red; margin-top: 10px; font-weight: bold;"></div>
+                </div>
+            </section>
+            <section id="seccion-biseccion" class="seccion-metodo oculto">
+                <h2>Método de Bisección</h2>
+                <p class="mensaje-proximamente">Este método será implementado en el futuro.</p>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
